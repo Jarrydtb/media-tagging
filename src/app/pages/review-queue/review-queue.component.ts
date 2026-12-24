@@ -1,14 +1,9 @@
-import {ChangeDetectorRef, Component, OnInit, signal} from '@angular/core';
-import { SidecarService } from '../services/sidecar.service';
+import {Component, OnInit, signal} from '@angular/core';
+import {Loader} from "../../components/loader/loader";
+import {ReviewItem} from "../../components/review-item/review-item";
+import {SidecarService} from "../../services/sidecar.service";
+import {InitTaskResponse, ReviewResponse, TaskResponse, ScanResult} from "../../sidecar.models";
 
-import {
-    ReviewQueueItem,
-    ReviewQueueResponse,
-} from './review-queue.models';
-import {NgForOf, NgOptimizedImage} from "@angular/common";
-import {InitTaskResponse, JobResults, ReviewResponse, ScanResult, TaskResponse} from "../sidecar.models";
-import {Loader} from "../components/loader/loader";
-import {ReviewItem} from "../components/review-item/review-item";
 
 @Component({
     selector: 'app-review-queue',
@@ -105,7 +100,6 @@ export class ReviewQueueComponent implements OnInit {
             const response = await this.sidecar.call<ReviewResponse>(
                 'queue.fetch', {offset: 0, limit: 200}
             );
-            console.log(response);
             this.items.set(response.items);
         } catch (error) {
             console.error("Failed to load reviews", error);
