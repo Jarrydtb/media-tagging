@@ -1,0 +1,184 @@
+
+:host {
+    display: block;
+    width: 100%;
+}
+
+.person-selector {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Suggested identity */
+
+.suggested-person {
+    padding: 16px;
+    border: 1px solid var(--border-color, #d1d5db);
+    border-radius: 10px;
+}
+
+.suggestion-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+}
+
+.section-label {
+    font-size: 12px;
+    color: var(--text-secondary, #6b7280);
+}
+
+.suggestion-info h3 {
+    margin: 5px 0;
+    font-size: 16px;
+}
+
+.confidence {
+    font-size: 12px;
+    color: var(--text-secondary-color, #6b7280);
+}
+
+.accept-button {
+    padding: 9px 14px;
+    border: none;
+    border-radius: 6px;
+    background: var(--success-background);
+    color: white;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.accept-button:hover {
+    background: var(--success-background);
+}
+
+/* Divider */
+
+.or-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--text-secondary-color, #9ca3af);
+    font-size: 11px;
+    letter-spacing: 0.5px;
+}
+
+.or-divider::before,
+.or-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border-color, #e5e7eb);
+}
+
+/* Search */
+
+.search-section,
+.create-section {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.search-section label,
+.create-section label {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px 12px;
+    border: 1px solid var(--border-color, #d1d5db);
+    border-radius: 6px;
+    background: var(--input-background, white);
+    color: inherit;
+    outline: none;
+}
+
+input:focus {
+    border-color: var(--accent-color, #3b82f6);
+}
+
+/* Search results */
+
+.people-list {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--border-color, #e5e7eb);
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.person-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border: none;
+    border-bottom: 1px solid var(--border-color, #e5e7eb);
+    background: transparent;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.person-option:last-child {
+    border-bottom: none;
+}
+
+.person-option:hover {
+    background: var(--surface-hover-color, #f3f4f6);
+}
+
+.person-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--surface-hover-color, #5a5a5a);
+    font-weight: 600;
+}
+
+.person-name {
+    flex: 1;
+    font-size: 13px;
+}
+
+.select-indicator {
+    font-size: 12px;
+    color: var(--accent-color, #b0ccff);
+}
+
+/* Create person */
+
+.create-input {
+    display: flex;
+    gap: 8px;
+}
+
+.create-button {
+    padding: 0 16px;
+    border: none;
+    border-radius: 6px;
+    background: var(--accent-color);
+    color: white;
+    cursor: pointer;
+}
+
+.create-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.helper-text {
+    margin: 0;
+    font-size: 12px;
+    color: var(--text-secondary-color, #6b7280);
+}

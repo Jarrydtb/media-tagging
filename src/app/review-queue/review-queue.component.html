@@ -1,0 +1,28 @@
+@if (loadingReviews()) {
+    <div class="loader-container">
+        <app-loader />
+    </div>
+} @else if(items() != null){
+    <div class="header">
+        <div class="info">
+            <span>Unassigned Faces</span>
+            <span>{{ countUnknown() }} faces have no suggested person</span>
+        </div>
+        @let list = items();
+        <button
+                class="recheck-button"
+                (click)="rescanQueue()"
+                [disabled]="(list != null && list.length == 0)"
+        >
+            <span class="refresh-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10,21a9,9,0,1,1,9-9v3" fill="none" stroke="#000"/><polyline points="23 11 19 15 15 11" fill="none" stroke="#000"/></svg>
+            </span>
+            Re-check
+        </button>
+    </div>
+    <section class="found-list">
+        @for (item of items() ?? []; track item.review_id ?? $index) {
+            <app-review-item [item]="item" (onCreate)="onPersonCreation()"/>
+        }
+    </section>
+}

@@ -1,0 +1,108 @@
+<div class="sidecar-test">
+    <div class="container">
+        <span class="selection-path">{{ selectedPath() ?? 'No directory selected' }}</span>
+
+        <div class="button-container">
+            <button class="button" type="button" (click)="selectDirectory()" [disabled]="isScanning()">
+                Select Directory
+            </button>
+
+            <div class="actions-container">
+                <button class="button start-scan"
+                        type="button"
+                        (click)="startScan()"
+                        [disabled]="!selectedPath() || isScanning()"
+                >
+                    Start Scan
+                </button>
+
+                <button class="button"
+                        type="button"
+                        (click)="cancelScan()"
+                        [disabled]="!isScanning()"
+                >
+                    Cancel
+                </button>
+            </div>
+        </div>
+    </div>
+
+    @if (error()) {
+        <div class="error">
+            {{ error() }}
+        </div>
+    }
+
+    @if (task(); as currentTask) {
+        <section>
+
+            <div class="task-container">
+                <h3>Task Information </h3>
+                <table class="table-details">
+                    <tr>
+                        <td><strong>Status:</strong></td>
+                        <td>
+                            @if (currentTask.status == "completed") {
+                                <span class="pill match">{{ currentTask.status }}</span>
+                            } @else {
+                                <span class="pill no-match">{{ currentTask.status }}</span>
+                            }
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>Message:</strong></td>
+                        <td>{{ currentTask.message }}</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Progress:</strong></td>
+                        <td>{{ currentTask.progress }} / {{ currentTask.total }}</td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <progress
+                                    [value]="currentTask.progress"
+                                    [max]="currentTask.total || 1"
+                            ></progress>
+                        </td>
+                    </tr>
+                </table>
+
+
+
+
+            </div>
+
+
+            @if (currentTask.status === 'failed') {
+                <p class="error">{{ currentTask.error }}</p>
+            }
+
+<!--            @if (currentTask.status === 'completed') {-->
+<!--                <h3>Results</h3>-->
+<!--                <p>Faces detected: {{ currentTask.result?.length ?? 0 }}</p>-->
+<!--                <section class="found-list">-->
+<!--                    @for (item of currentTask.result ?? []; track $index) {-->
+<!--                        <app-review-item [item]="item" />-->
+<!--                    }-->
+<!--                </section>-->
+<!--            }-->
+        </section>
+    }
+
+<!--    @if (loadingReviews()) {-->
+<!--        <div class="loader-container">-->
+<!--            <app-loader />-->
+<!--        </div>-->
+<!--    } @else if(items() != null){-->
+<!--        <section class="found-list">-->
+<!--            @for (item of items() ?? []; track $index) {-->
+<!--                <app-review-item [item]="item" (onCreate)="this.onPersonCreation()"/>-->
+<!--            }-->
+<!--        </section>-->
+<!--    }-->
+
+    <app-scan-results
+        [scanResults]="this.scanJobResult()"
+    />
+
+</div>

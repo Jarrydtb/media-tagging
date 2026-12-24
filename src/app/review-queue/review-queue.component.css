@@ -1,0 +1,54 @@
+.loader-container {
+    margin-top: 2rem;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.header {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+.info {
+    display: flex;
+    flex-direction: column;
+    row-gap: 0.5rem;
+}
+
+.info span:last-child {
+    font-size: 0.8rem;
+}
+
+.found-list {
+    margin-top: 1rem;
+    display: flex;
+    flex-direction: column;
+    row-gap: 1rem;
+}
+
+.recheck-button {
+    height: var(--button-height);
+    border-radius: var(--button-border-radius);
+    padding: var(--button-padding);
+    border: none;
+    cursor: pointer;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    column-gap: 0.5rem;
+}
+
+.recheck-button:disabled {
+    background: var(--disabled-background);
+    color: var(--disabled-color);
+    cursor: default;
+}
+
+svg {
+    height: 20px;
+    width: 20px;
+}

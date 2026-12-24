@@ -1,0 +1,13 @@
+<div class="settings-container">
+    <button class="purge-button" [disabled]="this.purgeLoading()" (click)="this.purgeFaces()">
+        @if(this.purgeLoading()){
+            <div class="loader-container">
+                <div class="button-loader">
+                    <app-loader  height="24px"/>
+                </div>
+            </div>
+        } @else {
+            Purge Learned Faces
+        }
+    </button>
+</div>

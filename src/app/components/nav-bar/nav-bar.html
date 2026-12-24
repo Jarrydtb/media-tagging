@@ -1,0 +1,6 @@
+<nav class="nav-bar">
+    @for (item of navs; track item.link){
+        <span><a routerLinkActive="active" [routerLink]="item.link">{{ item.name }}</a></span>
+    }
+</nav>
+<div class="divider"></div>

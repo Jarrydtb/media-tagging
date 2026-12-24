@@ -1,0 +1,62 @@
+
+<div class="person-selector">
+
+    <div class="search-section">
+        <label for="person-search">Search existing people</label>
+
+        <input
+                id="person-search"
+                type="text"
+                placeholder="Search by name..."
+                [ngModel]="searchQuery()"
+                (ngModelChange)="onSearch($event)"
+        />
+
+        @if (searching) {
+            <p class="helper-text">Searching...</p>
+        } @else if (searchQuery().trim() && people.length > 0) {
+            <div class="people-list">
+                @for (person of people; track person.id) {
+                    <button
+                            class="person-option"
+                            (click)="select(person)">
+                        <span class="person-avatar">
+                            {{ person.display_name.charAt(0).toUpperCase() }}
+                        </span>
+
+                        <span class="person-name">
+                            {{ person.display_name }}
+                        </span>
+
+                        <span class="select-indicator">Select</span>
+                    </button>
+                }
+            </div>
+        } @else if (searchQuery().trim()) {
+            <p class="helper-text">No matching people found.</p>
+        }
+    </div>
+
+    <div class="create-section">
+        <label for="new-person">Create new person</label>
+
+        <div class="create-input">
+            <input
+                    id="new-person"
+                    type="text"
+                    placeholder="Enter person's name..."
+                    [ngModel]="newPersonName()"
+                    (ngModelChange)="newPersonName.set($event)"
+                    (keyup.enter)="onCreatePerson()"
+            />
+
+            <button
+                    class="create-button"
+                    [disabled]="!newPersonName().trim()"
+                    (click)="onCreatePerson()">
+                Create
+            </button>
+        </div>
+    </div>
+
+</div>

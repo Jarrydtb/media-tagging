@@ -1,0 +1,9 @@
+<div class="face-grid">
+    @for (item of items; track item.id) {
+        <div class="face-item" (click)="onPersonClick(item.id)">
+            <img [src]="item.cover_image" alt="Detected face" height="150" width="100" class="face-image"/>
+            <div>{{ item.name }}</div>
+
+        </div>
+    }
+</div>

@@ -1,0 +1,36 @@
+.search-bar {
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.search-bar span {
+    position: absolute;
+    transform: translateX(0.75rem);
+    width: 24px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.search-bar svg {
+    line {
+        stroke: var(--text-color)!important;
+    }
+    circle {
+        stroke: var(--text-color)!important;
+    }
+}
+
+.search-bar input {
+    border-radius: 25px;
+    height: 32px;
+    width: 100%;
+    box-sizing: border-box;
+    font: inherit;
+    margin: 0;
+    padding: 0.625rem 0.75rem 0.625rem calc((0.75rem * 2) + 24px);  /* scales with root font-size */
+    line-height: 1.5;
+    background: var(--input-background);
+    color: var(--text-color)!important;
+    border: none;
+}

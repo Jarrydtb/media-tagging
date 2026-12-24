@@ -1,0 +1,70 @@
+@if (item != null) {
+    <div class="face-review-item">
+
+        <div class="header">
+
+            <span><strong>Detected face</strong></span>
+
+            @if (item.match == null) {
+                <div class="pill-back">
+                    <div class="pill no-match">Unknown</div>
+                </div>
+            } @else {
+                <div class="pill-back">
+                    <div class="pill match">Match found</div>
+                </div>
+            }
+
+        </div>
+
+        <div class="detection">
+            <div class="face-image-container">
+                <img class="face-image" [src]="'data:image/jpeg;base64,' + item.base64_thumbnail" alt="Detected face" />
+            </div>
+
+            <div class="match-content">
+                @if (item.match == null) {
+                    <div>
+                        <strong>No match found</strong><br/>
+                        <span class="subtext">This face hasn't been identified</span><br/>
+                        <span class="subtext">Search for an existing person or create a new one</span>
+                    </div>
+                } @else {
+                    <div class="suggested-person">
+                        <div class="suggestion-info">
+                            <div>
+                                <span class="section-label">Suggested identity</span>
+                                <h3>{{ item.match.display_name }}</h3>
+                                <span class="confidence">
+                                                        Confidence: {{ (item.match.similarity * 100).toFixed(1) }}%
+                                                    </span>
+                            </div>
+
+                            <button
+                                    class="accept-button"
+                                    (click)="acceptMatch(item)">
+                                Accept match
+                            </button>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="footer">
+            <app-person-selector
+                    [match]="item.match"
+                    [people]="people()"
+                    [searching]="searching()"
+
+                    (search)="searchPeople($event)"
+                    (acceptMatch)="acceptMatch(item)"
+                    (selectPerson)="assignPerson(item, $event)"
+                    (createPerson)="createPerson(item, $event)"
+            />
+        </div>
+
+    </div>
+}
