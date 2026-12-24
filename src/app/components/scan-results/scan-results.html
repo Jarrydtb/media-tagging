@@ -1,0 +1,80 @@
+@if(scanResults == null || (!scanResults.found)){
+    <div></div>
+} @else {
+    <div class="data-result">
+        <h2>Scan Results</h2>
+        <div class="thumbnail">
+            @if (scanResults.input_thumbnail && scanResults.input_thumbnail != ""){
+                <img [src]="scanResults.input_thumbnail" alt="Scan thumbnail">
+            }
+        </div>
+
+        <div class="divider"></div>
+
+        <h3>Scan Summary</h3>
+
+        <table>
+            <tr>
+                <td>
+                    <div class="stat-container">
+                        <span class="stat">{{scanResults.media_count}}</span>
+                        <span class="stat-title">Media Scanned</span>
+                    </div>
+                <td>
+                <td>
+                    <div class="stat-container">
+                        <span class="stat">{{scanResults.face_count}}</span>
+                        <span class="stat-title">Faces Detected</span>
+                    </div>
+                <td>
+            </tr>
+            <tr>
+                <td>
+                    <div class="stat-container">
+                        <span class="stat green">{{scanResults.known_count}}</span>
+                        <span class="stat-title">Recognised</span>
+                    </div>
+                <td>
+                <td>
+                    <div class="stat-container">
+                        <span class="stat orange">{{scanResults.unknown_count}}</span>
+                        <span class="stat-title">Need Review</span>
+                    </div>
+                <td>
+            </tr>
+        </table>
+
+        <div class="divider"></div>
+        <h2>Detected Faces</h2>
+        <div class="people-list">
+            @for (det of scanResults.detections; track $index){
+                <div class="detected-face">
+                    <div class="face-image-container">
+                        <img [src]="'data:image/jpeg;base64,' + det.base64_thumbnail"  alt="Detected face"/>
+                    </div>
+                    <div class="user-data">
+                        <span class="user-name">{{det.match ? det.match.display_name : "Unknown face"}}</span>
+                        <div>
+                            @if (det.match == null) {
+                                <div class="pill-back">
+                                    <div class="pill no-match">Needs review</div>
+                                </div>
+                            } @else {
+                                <div class="pill-back">
+                                    <div class="pill match">Recognised</div>
+                                </div>
+                            }
+                        </div>
+                        <span class="filename">{{this.getFileName(det.image_path)}}</span>
+                        @if(det.match == null){
+                            <span class="subtext">No matching person found</span>
+                        }@else {
+                            <span class="subtext">Similarity: {{(det.match.similarity * 100).toPrecision(2)}}%</span>
+                        }
+                    </div>
+                </div>
+                <div class="divider-people"></div>
+            }
+        </div>
+    </div>
+}

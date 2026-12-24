@@ -1,0 +1,32 @@
+<div class="people-container">
+    @if (this.isLoading()) {
+        <div class="loader-container">
+            <app-loader />
+        </div>
+    } @else if(this.people().length > 0) {
+        <div class="people">
+            <app-search-bar />
+            <div class="people-list">
+                @for (person of this.people(); track $index) {
+                    <div class="person">
+                        <div class="img-outer">
+                            <div class="img-container">
+                                <img [src]="'data:image/jpeg;base64,' + person.thumbnail"  [alt]="person.name"/>
+                            </div>
+                        </div>
+
+                        <div class="person-details">
+                            <span><strong>{{ person.display_name }}</strong></span>
+                            <span class="subtext">{{ person.count }} face references</span>
+                        </div>
+
+                    </div>
+                }
+            </div>
+        </div>
+    } @else {
+        <div class="loader-container">
+            <span><i>No people found</i></span>
+        </div>
+    }
+</div>
